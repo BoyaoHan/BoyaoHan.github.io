@@ -45,7 +45,7 @@ redirect_from:
         <a href="https://github.com/{{ site.author.github }}">GitHub</a>
       </p>
     </div>
-    <img class="home-portrait" src="{{ '/images/boyaohan.jpg' | relative_url }}?v=20261208-2" alt="Boyao Han" width="160" height="240">
+    <img class="home-portrait" src="{{ '/images/boyaohan.jpg' | relative_url }}?v=20261208-3" alt="Boyao Han" width="160" height="240">
   </header>
 
   <section class="home-section" id="news" aria-labelledby="news-heading">
