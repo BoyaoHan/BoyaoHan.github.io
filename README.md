@@ -14,7 +14,7 @@ The site is then available at `http://localhost:4000`. Run `bundle exec jekyll b
 ## Content
 
 - Edit homepage content in `_pages/about.md`.
-- Add papers to `_publications/` using `YYYY-MM-DD-paper-name.md`.
+- Add papers to `_publications/` using `YYYY-MM-DD-paper-name.md`. Set `year` to the venue year (the homepage groups papers under year headings, newest first) and `display_order` to place the paper within that year (higher appears first).
 - Store publication media under `images/publications/`.
 - Update personal metadata and public URLs in `_config.yml`.
 

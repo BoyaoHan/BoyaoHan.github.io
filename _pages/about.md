@@ -51,6 +51,7 @@ redirect_from:
   <section class="home-section" id="news" aria-labelledby="news-heading">
     <h2 id="news-heading">News</h2>
     <ul class="home-news">
+      <li><time datetime="2026-12">2026.12</time><span>SpatialWAM and <a href="https://arxiv.org/abs/2610.12412">WorldCast</a> were accepted at ICLR 2027.</span></li>
       <li><time datetime="2026-09">2026.09</time><span><a href="https://arxiv.org/abs/2510.03198">Memory Forcing</a> and <a href="https://arxiv.org/abs/2610.12451">VersaCamVLA</a> were accepted at NeurIPS 2026 (Poster)</span></li>
       <li><time datetime="2026-09">2026.09</time><span>Started my M.Phil. journey at CUHK-Shenzhen!</span></li>
       <li><time datetime="2026-04">2026.04</time><span><a href="https://arxiv.org/abs/2512.16811">GeoPredict</a> was accepted at CVPR 2026 (<span class="publication-award">Highlight</span>).</span></li>
@@ -60,40 +61,50 @@ redirect_from:
 
   <section class="home-section" id="publications" aria-labelledby="publications-heading">
     <h2 id="publications-heading">Publications</h2>
-    {% assign publications = site.publications | sort: "display_order" | reverse %}
+    {% assign publication_years = site.publications | group_by: "year" | sort: "name" | reverse %}
     <div class="home-publications">
-      {% for publication in publications %}
-        <article class="home-publication{% if publication.media %} home-publication--with-media{% endif %}">
-          {% if publication.media %}
-            <a class="publication-media" href="{{ publication.link | default: publication.projecturl | default: publication.paperurl }}" aria-label="View {{ publication.title }}">
-              {% if publication.media_type == "video" %}
-                <video autoplay muted loop playsinline preload="metadata" aria-label="{{ publication.media_alt }}">
-                  <source src="{{ publication.media | relative_url }}" type="video/mp4">
-                </video>
-              {% else %}
-                <img src="{{ publication.media | relative_url }}" alt="{{ publication.media_alt }}" loading="lazy" decoding="async">
+      {% for publication_year in publication_years %}
+        <section class="publication-year-group" aria-labelledby="publications-{{ publication_year.name }}">
+          <h3 class="publication-year" id="publications-{{ publication_year.name }}">{{ publication_year.name }}</h3>
+          {% assign publications = publication_year.items | sort: "display_order" | reverse %}
+          {% for publication in publications %}
+            {% assign publication_url = publication.link | default: publication.paperurl | default: publication.projecturl %}
+            {% assign publication_media_url = publication.link | default: publication.projecturl | default: publication.paperurl %}
+            <article class="home-publication{% if publication.media %} home-publication--with-media{% endif %}">
+              {% if publication.media %}
+                {% if publication_media_url %}<a class="publication-media" href="{{ publication_media_url }}" aria-label="View {{ publication.title }}">{% else %}<div class="publication-media">{% endif %}
+                  {% if publication.media_type == "video" %}
+                    <video autoplay muted loop playsinline preload="metadata" aria-label="{{ publication.media_alt }}">
+                      <source src="{{ publication.media | relative_url }}" type="video/mp4">
+                    </video>
+                  {% else %}
+                    <img src="{{ publication.media | relative_url }}" alt="{{ publication.media_alt }}" loading="lazy" decoding="async">
+                  {% endif %}
+                {% if publication_media_url %}</a>{% else %}</div>{% endif %}
               {% endif %}
-            </a>
-          {% endif %}
-          <div class="publication-details">
-            <h3><a href="{{ publication.link | default: publication.paperurl | default: publication.projecturl }}">{{ publication.title }}</a></h3>
-            <p class="publication-authors">
-              {{ publication.authors | replace: "Boyao Han", "<strong>Boyao Han</strong>" }}
-              {% if publication.equal_contribution %}<span class="publication-note"><sup>*</sup> Equal contribution.</span>{% endif %}
-            </p>
-            {% if publication.venue %}
-              <p class="publication-venue">
-                {{ publication.venue }}{% if publication.award == 'Poster' %}, {{ publication.award }}{% elsif publication.award %}, <span class="publication-award">{{ publication.award }}</span>{% endif %}
-              </p>
-            {% endif %}
-            <p class="publication-summary">{{ publication.excerpt }}</p>
-            <p class="publication-links">
-              {% if publication.paperurl %}<a href="{{ publication.paperurl }}">Paper</a>{% endif %}
-              {% if publication.projecturl %}<a href="{{ publication.projecturl }}">Project</a>{% endif %}
-              {% if publication.codeurl %}<a href="{{ publication.codeurl }}">{{ publication.codelabel | default: 'Code' }}</a>{% endif %}
-            </p>
-          </div>
-        </article>
+              <div class="publication-details">
+                <h3>{% if publication_url %}<a href="{{ publication_url }}">{{ publication.title }}</a>{% else %}{{ publication.title }}{% endif %}</h3>
+                <p class="publication-authors">
+                  {{ publication.authors | replace: "Boyao Han", "<strong>Boyao Han</strong>" }}
+                  {% if publication.equal_contribution %}<span class="publication-note"><sup>*</sup> Equal contribution.</span>{% endif %}
+                </p>
+                {% if publication.venue %}
+                  <p class="publication-venue">
+                    {{ publication.venue }}{% if publication.award == 'Poster' %}, {{ publication.award }}{% elsif publication.award %}, <span class="publication-award">{{ publication.award }}</span>{% endif %}
+                  </p>
+                {% endif %}
+                <p class="publication-summary">{{ publication.excerpt }}</p>
+                {% if publication.paperurl or publication.projecturl or publication.codeurl %}
+                <p class="publication-links">
+                  {% if publication.paperurl %}<a href="{{ publication.paperurl }}">Paper</a>{% endif %}
+                  {% if publication.projecturl %}<a href="{{ publication.projecturl }}">Project</a>{% endif %}
+                  {% if publication.codeurl %}<a href="{{ publication.codeurl }}">{{ publication.codelabel | default: 'Code' }}</a>{% endif %}
+                </p>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </section>
       {% endfor %}
     </div>
   </section>

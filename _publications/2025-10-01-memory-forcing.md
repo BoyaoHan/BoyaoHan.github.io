@@ -6,7 +6,8 @@ category: conferences
 permalink: /publication/2025-memory-forcing
 excerpt: 'Memory Forcing equips autoregressive video diffusion with spatio-temporal memory, balancing exploration of new Minecraft scenes with consistent reconstruction of revisited regions for more coherent long-horizon generation.'
 date: 2025-10-01
-display_order: 2
+year: 2026
+display_order: 3
 venue: 'Conference on Neural Information Processing Systems (NeurIPS), 2026'
 award: 'Poster'
 paperurl: 'https://arxiv.org/abs/2510.03198'

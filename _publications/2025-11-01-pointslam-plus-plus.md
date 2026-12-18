@@ -7,6 +7,7 @@ category: conferences
 permalink: /publication/2026-pointslam-plus-plus
 excerpt: 'PointSLAM++ combines hierarchical neural Gaussians, progressive pose optimization, and adaptive Gaussian density to improve camera tracking and structural consistency under noisy RGB-D input, producing accurate real-time reconstruction and photorealistic rendering.'
 date: 2025-11-01
+year: 2026
 display_order: 1
 venue: 'AAAI Conference on Artificial Intelligence (AAAI), Poster'
 paperurl: 'https://arxiv.org/abs/2601.11617'

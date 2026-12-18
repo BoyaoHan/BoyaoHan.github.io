@@ -7,6 +7,7 @@ category: conferences
 permalink: /publication/2026-versacamvla
 excerpt: 'VersaCamVLA enables pretrained VLA policies to handle varying camera counts and unseen camera poses through a unified scene-token interface. Learned from posed RGB views, its compact scene tokens improve manipulation robustness on RoboTwin, LIBERO, and real robots without explicit 3D reconstruction or novel-view rendering at deployment.'
 date: 2026-09-24
+year: 2026
 display_order: 4
 venue: 'Conference on Neural Information Processing Systems (NeurIPS), 2026'
 award: 'Poster'

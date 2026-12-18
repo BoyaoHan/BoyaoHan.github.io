@@ -6,7 +6,8 @@ category: conferences
 permalink: /publication/2026-geopredict
 excerpt: 'GeoPredict improves 3D reasoning in VLA manipulation by predicting robot trajectories and future workspace geometry. Its training-only geometric supervision boosts simulated and real-world performance without adding 3D decoding at inference.'
 date: 2026-04-01
-display_order: 3
+year: 2026
+display_order: 2
 venue: 'IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)'
 award: 'Highlight'
 paperurl: 'https://arxiv.org/abs/2512.16811'

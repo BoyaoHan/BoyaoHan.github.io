@@ -162,6 +162,29 @@
   }
 }
 
+.publication-year-group + .publication-year-group {
+  margin-top: 14px;
+}
+
+.publication-year {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: #111;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+
+  &::after {
+    flex: 1;
+    height: 1px;
+    background: #d5d5d5;
+    content: "";
+  }
+}
+
 .home-publication {
   margin-bottom: 12px;
   padding-bottom: 10px;
