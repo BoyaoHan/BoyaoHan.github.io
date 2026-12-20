@@ -2,7 +2,7 @@
 layout: home
 permalink: /
 title: "Boyao Han"
-excerpt: "Boyao Han is an M.Phil. student at CUHK-Shenzhen working on vision-language-action models, AI agents, and 3D computer vision."
+excerpt: "Boyao Han is an M.Phil. student at CUHK-Shenzhen working on robot-use agents, vision-language-action models, and AI agents."
 redirect_from: 
   - /about/
   - /about.html
@@ -35,8 +35,8 @@ redirect_from:
         Hunan University.
       </p>
       <p>
-        My research interests include vision-language-action (VLA) models, AI agents,
-        and 3D computer vision.
+        My research interests include robot-use agents (RUA), vision-language-action (VLA) models,
+        and AI agents.
       </p>
       <p class="home-contact-note">Feel free to contact me for discussion or collaboration!</p>
       <p class="home-links" aria-label="Profiles and contact">
